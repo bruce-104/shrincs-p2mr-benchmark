@@ -1,0 +1,13 @@
+--- a/simple-order.cpp
++++ b/simple-order.cpp
+@@ -114,7 +114,9 @@
+                 (node[0]<<16)|(node[1]>>16),(node[1]<<16)|(node[2]>>16),
+                 (node[2]<<16)|(node[3]>>16),(node[3]<<16)|BV(0x8000),
+                 BV(0),BV(0),BV(0),BV(0),BV(0),BV(816)};
+-            v4 result[4];
++            // compress4 reads the complete schedule before writing its four
++            // outputs. Reuse the spent schedule without touching the old nodes.
++            v4* const result=w;
+             const v4 active=(v4)(position<BV(15));
+             compress4(base,w,result);
+             for (unsigned t=0;t<4;++t) node[t]=(result[t]&active)|(node[t]&~active);

@@ -13,3 +13,7 @@ Synthetic fixtures, recorded timings and an offline replay for a depth-one pay-t
 The benchmark compares native C verification of stateful and stateless SHRINCS with BIP340 Schnorr verification using libsecp256k1. The published figures are verifier CPU time on one x86 host, not Bitcoin Core script execution or block throughput. All fixtures are synthetic.
 
 For the separate block-level experiment, see the [serial regtest replay](https://github.com/bruce-104/shrincs-full-block-benchmark-replay).
+
+## Portable verifier stack experiment
+
+The [compact stack replay](compact-stack/) compares three four-lane implementations, including the measured stack reduction, CPU trade-off and three-worker latency.

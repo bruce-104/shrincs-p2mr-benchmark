@@ -1,0 +1,156 @@
+--- a/src/backend.cpp
++++ b/src/backend.cpp
+@@ -2,6 +2,7 @@
+  * The scalar implementation is in an anonymous namespace in sha256.cpp.
+  * All imported Core symbols are private to this build. */
+ #include "backend.h"
++#include <span>
+ #define DISABLE_OPTIMIZED_SHA256
+ #include <crypto/sha256.cpp>
+
+@@ -65,40 +66,73 @@
+
+
+ /* Compress 4 messages from the same cached pubkey prefix independently. */
+-template<unsigned First=0, unsigned Last=64>
+-static void compress4(const v4 init[8],v4* w,v4* out,const v4* common=nullptr){
+- static_assert((First==0 && (Last==5 || Last==64)) || (First==5 && Last==64));
+- const v4* start=First==0 ? init : common;
+- v4 a=start[0],b=start[1],c=start[2],d=start[3],e=start[4],f=start[5],g=start[6],h=start[7];
+- // Round 4 was precomputed with word 4 zero. Its word contributes
+- // additively to just a and e. Restore each chain's term before round 5.
+- if constexpr(First==5){a+=w[4];e+=w[4];}
+- for(unsigned i=First;i<Last;i++){
+-  const unsigned j=i;
+-  if(i>=16)w[j]=w[j-16]+q1(w[j-2])+w[j-7]+q0(w[j-15]);
+-  v4 t=h+Q1(e)+(g^(e&(f^g)))+K4.word[i]+w[j],x=Q0(a)+((a&b)|(c&(a|b)));
+-  h=g;g=f;f=e;e=d+t;d=c;c=b;b=a;a=t+x;
+- }
+- if constexpr(Last==5){
+-  out[0]=a;out[1]=b;out[2]=c;out[3]=d;
+-  out[4]=e;out[5]=f;out[6]=g;out[7]=h;
+- } else {
+-  out[0]=a+init[0];out[1]=b+init[1];out[2]=c+init[2];out[3]=d+init[3];
+- }
++// The first five WOTS rounds are common across lanes, with word 4
++// temporarily zero. Keep one scalar copy and broadcast at the first use.
++static void wots_prefix(const uint32_t seed[8],const unsigned char* addr,uint32_t state[8])
++{
++    uint32_t a=seed[0],b=seed[1],c=seed[2],d=seed[3];
++    uint32_t e=seed[4],f=seed[5],g=seed[6],h=seed[7];
++    for (unsigned i=0;i<5;++i) {
++        sha256::Round(a,b,c,d,e,f,g,h,K[i]+(i==4 ? 0u : ReadBE32(addr+4*i)));
++        const uint32_t next=h;
++        h=g;g=f;f=e;e=d;d=c;c=b;b=a;a=next;
++    }
++    state[0]=a;state[1]=b;state[2]=c;state[3]=d;
++    state[4]=e;state[5]=f;state[6]=g;state[7]=h;
++}
++
++// Keep the compressor separate to limit the caller's live SIMD state.
++template<unsigned First=0>
++[[gnu::noinline]] static void compress4(const uint32_t seed[8],v4 (&w)[16],v4* out,const uint32_t* common=nullptr)
++{
++    static_assert(First==0 || First==5);
++    const uint32_t* start=First==0 ? seed : common;
++    v4 a=BV(start[0]),b=BV(start[1]),c=BV(start[2]),d=BV(start[3]);
++    v4 e=BV(start[4]),f=BV(start[5]),g=BV(start[6]),h=BV(start[7]);
++    // Restore the actual chain word in the two affected state words.
++    if constexpr(First==5){a+=w[4];e+=w[4];}
++    auto step=[&](unsigned i,v4 word)
++#ifdef __OPTIMIZE_SIZE__
++        // Avoid a separate round helper and the resulting spills in size builds.
++        __attribute__((always_inline))
++#endif
++    {
++        v4 t=h+Q1(e)+(g^(e&(f^g)))+K4.word[i]+word;
++        v4 x=Q0(a)+((a&b)|(c&(a|b)));
++        h=g;g=f;f=e;e=d+t;d=c;c=b;b=a;a=t+x;
++    };
++    for (unsigned i=First;i<16;++i) step(i,w[i]);
++    // All offsets are multiples of a vector within a 256-byte ring.
++    static_assert(sizeof(v4)==16);
++    auto ring=std::as_writable_bytes(std::span{w});
++    auto load=[&](unsigned pos) {
++        v4 value;
++        __builtin_memcpy(&value,ring.data()+(pos&255),16);
++        return value;
++    };
++    for(unsigned i=16;i<64;++i) {
++        // SHA-256 needs words i-16, i-2, i-7 and i-15. Read all four
++        // before overwriting slot i-16. The final offset is at most 240.
++        const unsigned pos=i*16;
++        const v4 t=load(pos)+q1(load(pos-32))+load(pos-112)+q0(load(pos-240));
++        __builtin_memcpy(ring.data()+(pos&255),&t,16);
++        step(i,t);
++    }
++    out[0]=a+BV(seed[0]);out[1]=b+BV(seed[1]);
++    out[2]=c+BV(seed[2]);out[3]=d+BV(seed[3]);
+ }
+ }
+
+ #ifdef SV_FORS_FOUR
+ extern "C" void sv_fors_four(const uint32_t* seed,const unsigned char* blocks,unsigned char* nodes)
+ {
+-    v4 base[8], schedule[64], result[4];
+-    for(unsigned i=0;i<8;++i) base[i]=BV(seed[i]);
++    v4 schedule[16];
+     for(unsigned i=0;i<16;++i)
+         schedule[i]=v4{ReadBE32(blocks+4*i),ReadBE32(blocks+64+4*i),
+                        ReadBE32(blocks+128+4*i),ReadBE32(blocks+192+4*i)};
+-    compress4(base,schedule,result);
++    compress4(seed,schedule,schedule);
+     for(unsigned lane=0;lane<4;++lane)
+-        for(unsigned i=0;i<4;++i) WriteBE32(nodes+16*lane+4*i,result[i][lane]);
++        for(unsigned i=0;i<4;++i) WriteBE32(nodes+16*lane+4*i,schedule[i][lane]);
+ }
+ #endif
+
+@@ -115,13 +149,10 @@
+         while (at && step[order[at-1]]>step[j]) {order[at]=order[at-1];--at;}
+         order[at]=(uint8_t)j;
+     }
+-    v4 base[8], address[4];
+-    for (unsigned i=0;i<8;++i) base[i]=BV(seed[i]);
++    uint32_t common[8];
++    wots_prefix(seed,addr,common);
++    v4 address[4];
+     for (unsigned i=0;i<4;++i) address[i]=BV(ReadBE32(addr+4*i));
+-    // Words 0..3 are identical for this WOTS call. Cache locally only.
+-    v4 prefix[5]={address[0],address[1],address[2],address[3],BV(0)};
+-    v4 common[8];
+-    compress4<0,5>(base,prefix,common);
+     for (unsigned s=0;s+4<=live;s+=4) {
+         v4 chain{}, starts{}, node[4]{};
+         for (unsigned lane=0;lane<4;++lane) {
+@@ -132,18 +163,20 @@
+         }
+         for (unsigned i=0;i<15u-starts[0];++i) {
+             const v4 position=starts+BV(i);
+-            v4 w[64];
+-            const v4 message[16]={address[0],address[1],address[2],address[3],
+-                chain<<16,(position<<16)|(node[0]>>16),
+-                (node[0]<<16)|(node[1]>>16),(node[1]<<16)|(node[2]>>16),
+-                (node[2]<<16)|(node[3]>>16),(node[3]<<16)|BV(0x8000),
+-                BV(0),BV(0),BV(0),BV(0),BV(0),BV(816)};
+-            __builtin_memcpy(w,message,sizeof(message));
+-            // compress4 reads the complete schedule before writing its four
+-            // outputs. Reuse the spent schedule without touching the old nodes.
++            v4 w[16];
++            for(unsigned t=0;t<4;++t)w[t]=address[t];
++            w[4]=chain<<16;
++            w[5]=(position<<16)|(node[0]>>16);
++            w[6]=(node[0]<<16)|(node[1]>>16);
++            w[7]=(node[1]<<16)|(node[2]>>16);
++            w[8]=(node[2]<<16)|(node[3]>>16);
++            w[9]=(node[3]<<16)|BV(0x8000);
++            for(unsigned t=10;t<15;++t)w[t]=BV(0);
++            w[15]=BV(816);
++            // Feed-forward happens after the last read of the schedule.
+             v4* const result=w;
+             const v4 active=(v4)(position<BV(15));
+-            compress4<5,64>(base,w,result,common);
++            compress4<5>(seed,w,result,common);
+             for (unsigned t=0;t<4;++t) node[t]=(result[t]&active)|(node[t]&~active);
+         }
+         for (unsigned lane=0;lane<4;++lane) {
