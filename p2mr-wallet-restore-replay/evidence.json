@@ -1,0 +1,253 @@
+{
+  "ark_bitcoind_sha256": "3927523aa69ba6b7ee7a14f31fdef21632acffc7a66938ed9ba1ebf894105988",
+  "height": 102,
+  "native_watch_only": {
+    "e957c44ae76f4bc4036541590a9b266f6a6f681c07cc167f2bdb7c03ffa567e0:0": {
+      "sats": 840011,
+      "spk": "52203dfa97de5125b1f9f3aa2ecb9e6096bf4ec6d3dd2090a83b444b8ac22b35f9da"
+    },
+    "e957c44ae76f4bc4036541590a9b266f6a6f681c07cc167f2bdb7c03ffa567e0:1": {
+      "sats": 1020007,
+      "spk": "52203f27d54d5696f0c0d8b8287df6e72b9340af21d00a6c9d4fd00d93e939b68a3d"
+    },
+    "e957c44ae76f4bc4036541590a9b266f6a6f681c07cc167f2bdb7c03ffa567e0:2": {
+      "sats": 1020007,
+      "spk": "52203f27d54d5696f0c0d8b8287df6e72b9340af21d00a6c9d4fd00d93e939b68a3d"
+    }
+  },
+  "nested_raw_leaf_errors": {
+    "0": {
+      "code": -5,
+      "message": "Can only have raw() at top level"
+    },
+    "1": {
+      "code": -5,
+      "message": "Can only have raw() at top level"
+    },
+    "10": {
+      "code": -5,
+      "message": "Can only have raw() at top level"
+    },
+    "11": {
+      "code": -5,
+      "message": "Can only have raw() at top level"
+    },
+    "12": {
+      "code": -5,
+      "message": "Can only have raw() at top level"
+    },
+    "13": {
+      "code": -5,
+      "message": "Can only have raw() at top level"
+    },
+    "14": {
+      "code": -5,
+      "message": "Can only have raw() at top level"
+    },
+    "15": {
+      "code": -5,
+      "message": "Can only have raw() at top level"
+    },
+    "16": {
+      "code": -5,
+      "message": "Can only have raw() at top level"
+    },
+    "17": {
+      "code": -5,
+      "message": "Can only have raw() at top level"
+    },
+    "18": {
+      "code": -5,
+      "message": "Can only have raw() at top level"
+    },
+    "19": {
+      "code": -5,
+      "message": "Can only have raw() at top level"
+    },
+    "2": {
+      "code": -5,
+      "message": "Can only have raw() at top level"
+    },
+    "3": {
+      "code": -5,
+      "message": "Can only have raw() at top level"
+    },
+    "4": {
+      "code": -5,
+      "message": "Can only have raw() at top level"
+    },
+    "5": {
+      "code": -5,
+      "message": "Can only have raw() at top level"
+    },
+    "6": {
+      "code": -5,
+      "message": "Can only have raw() at top level"
+    },
+    "7": {
+      "code": -5,
+      "message": "Can only have raw() at top level"
+    },
+    "8": {
+      "code": -5,
+      "message": "Can only have raw() at top level"
+    },
+    "9": {
+      "code": -5,
+      "message": "Can only have raw() at top level"
+    }
+  },
+  "new_candidate": {
+    "0": {
+      "derived_address": "bcrt1zsx0nej3efussankkxf5f8ludu29s5ukrpzrmkmmy2vhgyjjemu2q6307x5",
+      "derived_spk": "5220819f3cca394f210eced6326893ff8de28b0a72c30887bb6f64532e824a59df14",
+      "expected_address": "bcrt1zgum50x0pl8vmt87kkv4844psx4c74ycrcxzhe9z78sd4y2l9ht6q9pqq8s",
+      "expected_spk": "522047374799e1f9d9b59fd6b32a7ad4303571ea9303c1857c945e3c1b522be5baf4"
+    },
+    "1": {
+      "derived_address": "bcrt1z3tq9lme3mwdx9yvnl37tnkznqf5877nq7vwun4568ajfxw3qz8rsl65z8q",
+      "derived_spk": "52208ac05fef31db9a629193fc7cb9d85302687f7a60f31dc9d69a3f64933a2011c7",
+      "expected_address": "bcrt1zyl9z3emrxukztny5q3x6td804q3frc7vpq96j69kjyhglnkeqq4s0t8sfh",
+      "expected_spk": "522027ca28e763372c25cc94044da5b4efa82291e3cc080ba968b6912e8fced9002b"
+    },
+    "10": {
+      "derived_address": "bcrt1zu7dj98r0f74vfv4e299tdzezkc8rnsqwam3sr7ja4jmm648pxl4qgfcxpz",
+      "derived_spk": "5220e79b229c6f4faac4b2b9514ab68b22b60e39c00eeee301fa5dacb7bd54e137ea",
+      "expected_address": "bcrt1z64apu9skgg9qhm8ly7jf7zxcu09asfl7em7e4fjcqa4428v38xnq7k0ejx",
+      "expected_spk": "5220d57a1e1616420a0becff27a49f08d8e3cbd827fecefd9aa658076b551d9139a6"
+    },
+    "11": {
+      "derived_address": "bcrt1znxjggnja6as8t526dn7wr9zntz49lxjdwzpyyzgf39x9ew6j55tsset7rf",
+      "derived_spk": "522099a4844e5dd76075d15a6cfce1945358aa5f9a4d7082420909894c5cbb52a517",
+      "expected_address": "bcrt1zxcswjekyrap7fq47yapqq5jtv47nmy2gj2xkcd09nh46h8rsmlusdwt4ng",
+      "expected_spk": "52203620e966c41f43e482be274200524b657d3d9148928d6c35e59debab9c70dff9"
+    },
+    "12": {
+      "derived_address": "bcrt1zreu0lekz3mvjy6vl4c55m53e2p7vwcmm0xdge56m6a3u89fyqeyq730997",
+      "derived_spk": "52201e78ffe6c28ed922699fae294dd239507cc7637b799a8cd35bd763c395240648",
+      "expected_address": "bcrt1ztltk638w4h0mddftkkjcnkwa4p0qzhzhpthrmkvlmgjxv8y47zpsjyeqy4",
+      "expected_spk": "52205fd76d44eeaddfb6b52bb5a589d9dda85e015c570aee3dd99fda24661c95f083"
+    },
+    "13": {
+      "derived_address": "bcrt1z908z4h6gakjmnn7yr8whn0x337my070naw08rwj9d4a9g5g9j7ys6hq9cp",
+      "derived_spk": "52202bce2adf48eda5b9cfc419dd79bcd18fb647f9f3eb9e71ba456d7a5451059789",
+      "expected_address": "bcrt1zytmprdth0evre37k7hfckhjqqtngl9cc2qqfgz4rz6md2g5l8t0qc6xp9q",
+      "expected_spk": "522022f611b5777e583cc7d6f5d38b5e4002e68f97185000940aa316b6d5229f3ade"
+    },
+    "14": {
+      "derived_address": "bcrt1zqv5zz3p20vt6ekw79c3e643ynnk4tfjh2asclrl4ltv4q208evns3nsqzu",
+      "derived_spk": "5220032821442a7b17acd9de2e239d56249ced55a65757618f8ff5fad95029e7cb27",
+      "expected_address": "bcrt1zvegqjw7nurrp2ce0frhwsvr9crwvfr2gqn6tdl2u766rx2wy92dqwhlkrl",
+      "expected_spk": "52206650093bd3e0c615632f48eee83065c0dcc48d4804f4b6fd5cf6b43329c42a9a"
+    },
+    "15": {
+      "derived_address": "bcrt1z5mrewkxpaga6myl89krvpa7qrqhu5nyr2e2whsdlx0ahu48m42csx4fyc4",
+      "derived_spk": "5220a6c79758c1ea3bad93e72d86c0f7c0182fca4c835654ebc1bf33fb7e54fbaab1",
+      "expected_address": "bcrt1zrtnekjwa3k2jnsmwu4vz2sh3f6vvh2g46d9243x48eg9p42ec23qzsrxt2",
+      "expected_spk": "52201ae79b49dd8d9529c36ee5582542f14e98cba915d34aaac4d53e5050d559c2a2"
+    },
+    "16": {
+      "derived_address": "bcrt1zsky8mjp8j5rf9khz8e8ycxpa0c4h6g9q3j7vdquc5lhf0yaua98qmrszyj",
+      "derived_spk": "522085887dc827950692dae23e4e4c183d7e2b7d20a08cbcc68398a7ee9793bce94e",
+      "expected_address": "bcrt1z3r3ffxnpqgdmvemv2cpw6qnxs228975rstwthzmrsv34mu4ly9dsdwt4w0",
+      "expected_spk": "522088e2949a61021bb6676c5602ed0266829472fa8382dcbb8b6383235df2bf215b"
+    },
+    "17": {
+      "derived_address": "bcrt1zyk4zz98sn6k247thn6q6nc04lw4377nmr29w70p5r3l2cermty2swwvdhs",
+      "derived_spk": "522025aa2114f09eacaaf9779e81a9e1f5fbab1f7a7b1a8aef3c341c7eac647b5915",
+      "expected_address": "bcrt1zpndykuv3uwaxnfkwvp2zs2jstu2fat0qyu5xq6cjt6yy0yqp8juqrny843",
+      "expected_spk": "52200cda4b7191e3ba69a6ce6054282a505f149eade02728606b125e884790013cb8"
+    },
+    "18": {
+      "derived_address": "bcrt1zn8swls0nvhazvw9tdn2kzq7u4u4ezzv022l07ea99ysl6u5kzv6sdhzgry",
+      "derived_spk": "522099e0efc1f365fa2638ab6cd56103dcaf2b91098f52beff67a52921fd72961335",
+      "expected_address": "bcrt1z9hchp9kkfp4w2l3dljwegzqs8vndv3p8ypgqpr0068635rxmhwuq5ze2t5",
+      "expected_spk": "52202df17096d6486ae57e2dfc9d9408103b26d644272050008defd1f51a0cdbbbb8"
+    },
+    "19": {
+      "derived_address": "bcrt1zwjatd93jvgsqff4ms2jtv38gn2yl5y56y90zptvlh4ccj982qhes4g7f68",
+      "derived_spk": "522074bab69632622004a6bb82a4b644e89a89fa129a215e20ad9fbd718914ea05f3",
+      "expected_address": "bcrt1ztwn7anatd7hnclv3lmzymydg5xmsmzmj323xnwj8ppgk2j03lrzq628h5x",
+      "expected_spk": "52205ba7eecfab6faf3c7d91fec44d91a8a1b70d8b728aa269ba4708516549f1f8c4"
+    },
+    "2": {
+      "derived_address": "bcrt1zaq4jd8x0knth2577yzsyze7455h2pq0ngw20p22s2avfy078fn4sjrl7ma",
+      "derived_spk": "5220e82b269ccfb4d77553de20a04167d5a52ea081f34394f0a9505758923fc74ceb",
+      "expected_address": "bcrt1zp3wh6nwh6wrdxr5vwqua8wpqv5ecm8dda3jmgv0ye3xdvhwj0tys5aq03q",
+      "expected_spk": "52200c5d7d4dd7d386d30e8c7039d3b82065338d9dadec65b431e4cc4cd65dd27ac9"
+    },
+    "3": {
+      "derived_address": "bcrt1ze8t7kc2qmh253knvky2u57e9zr7dc85fckr0a2j3xqsvp2xsxsus4l48v2",
+      "derived_spk": "5220c9d7eb6140ddd548da6cb115ca7b2510fcdc1e89c586feaa513020c0a8d03439",
+      "expected_address": "bcrt1znujk4qspnkwgkpfmuaa5xsqyjut0ft40ek75p5wmcf5xeg4armjscjq58u",
+      "expected_spk": "52209f256a82019d9c8b053be77b4340049716f4aeafcdbd40d1dbc2686ca2bd1ee5"
+    },
+    "4": {
+      "derived_address": "bcrt1zh6e45vjuz2s7gur7ncgnjhe277tm3f460ljd0zrl4npd95ucqh4sgq9egu",
+      "derived_spk": "5220beb35a325c12a1e4707e9e11395f2af797b8a6ba7fe4d7887facc2d2d39805eb",
+      "expected_address": "bcrt1zxfq8f7rz9jmjzg7d2mth6lrwjkn4mv87xq0pxed4p3s6xlfdwptqqfa8dl",
+      "expected_spk": "5220324074f8622cb72123cd56d77d7c6e95a75db0fe301e1365b50c61a37d2d7056"
+    },
+    "5": {
+      "derived_address": "bcrt1z2xxu4znwgkpvksmd693rhtyl883l59hlc36e3l3s3ty6z76dpe6s6y5eyu",
+      "derived_spk": "5220518dca8a6e4582cb436dd1623bac9f39e3fa16ffc47598fe308ac9a17b4d0e75",
+      "expected_address": "bcrt1zjwt4tzkzjlaxr5u3ejlj728rwqpyqupylhku9rkgu887wpqtjvzq9j6syr",
+      "expected_spk": "52209397558ac297fa61d391ccbf2f28e37002407024fdedc28ec8e1cfe7040b9304"
+    },
+    "6": {
+      "derived_address": "bcrt1zshvhfqef8rcfmvzayfe2pt8wp7cz0s2kacmkkcq62cwkhj3aa7pq95fsrx",
+      "derived_spk": "522085d974832938f09db05d2272a0acee0fb027c156ee376b601a561d6bca3def82",
+      "expected_address": "bcrt1z2awpzfvshtmakz36ge7r8y0deeggs2lc4ekthjrj6uq50qyl20rqlz4j99",
+      "expected_spk": "5220575c112590baf7db0a3a467c3391edce50882bf8ae6cbbc872d70147809f53c6"
+    },
+    "7": {
+      "derived_address": "bcrt1z0sxly3y5sgy5qqgtpmu2g20dv7928ecvfqfwknr049n57qsca3jsyxhdu2",
+      "derived_spk": "52207c0df24494820940010b0ef8a429ed678aa3e70c4812eb4c6fa9674f0218ec65",
+      "expected_address": "bcrt1z4eru2sp9f2uqduum23gtpzl68nethhmq5tp64k3j8uxl8ehl44dqzr84m7",
+      "expected_spk": "5220ae47c540254ab806f39b5450b08bfa3cf2bbdf60a2c3aada323f0df3e6ffad5a"
+    },
+    "8": {
+      "derived_address": "bcrt1zmtl2dq2s2nmvnwskhpumtm0w53reuejgj4xu5w9dlrey58up2c5ssualwa",
+      "derived_spk": "5220dafea6815054f6c9ba16b879b5edeea4479e6648954dca38adf8f24a1f815629",
+      "expected_address": "bcrt1zwwpt0v8pef09lw40j0myrgh85d49ksknef2phujyys5cxc4cxgaq2lsk28",
+      "expected_spk": "52207382b7b0e1ca5e5fbaaf93f641a2e7a36a5b42d3ca541bf24424298362b8323a"
+    },
+    "9": {
+      "derived_address": "bcrt1z85y6shrkvvey9edce30ud977c0pvl2dcs228xzs972v8j5t6t0jsf7f9s2",
+      "derived_spk": "52203d09a85c76633242e5b8cc5fc697dec3c2cfa9b88294730a05f29879517a5be5",
+      "expected_address": "bcrt1zhzq0gpe9wac7hjx8ssnkrlxdt8k2pwn9l88wvfddcv7amd253q6qjmfgj8",
+      "expected_spk": "5220b880f407257771ebc8c7842761fccd59eca0ba65f9cee625adc33dddb5548834"
+    }
+  },
+  "new_exact_scripts": 0,
+  "new_spend_submitted": false,
+  "old_exact_scripts": 20,
+  "raw_watch_only_control": {
+    "e957c44ae76f4bc4036541590a9b266f6a6f681c07cc167f2bdb7c03ffa567e0:0": {
+      "sats": 840011,
+      "spk": "52203dfa97de5125b1f9f3aa2ecb9e6096bf4ec6d3dd2090a83b444b8ac22b35f9da"
+    },
+    "e957c44ae76f4bc4036541590a9b266f6a6f681c07cc167f2bdb7c03ffa567e0:1": {
+      "sats": 1020007,
+      "spk": "52203f27d54d5696f0c0d8b8287df6e72b9340af21d00a6c9d4fd00d93e939b68a3d"
+    },
+    "e957c44ae76f4bc4036541590a9b266f6a6f681c07cc167f2bdb7c03ffa567e0:2": {
+      "sats": 1020007,
+      "spk": "52203f27d54d5696f0c0d8b8287df6e72b9340af21d00a6c9d4fd00d93e939b68a3d"
+    },
+    "e957c44ae76f4bc4036541590a9b266f6a6f681c07cc167f2bdb7c03ffa567e0:3": {
+      "sats": 830111,
+      "spk": "522047374799e1f9d9b59fd6b32a7ad4303571ea9303c1857c945e3c1b522be5baf4"
+    },
+    "e957c44ae76f4bc4036541590a9b266f6a6f681c07cc167f2bdb7c03ffa567e0:4": {
+      "sats": 1240123,
+      "spk": "52209f256a82019d9c8b053be77b4340049716f4aeafcdbd40d1dbc2686ca2bd1ee5"
+    },
+    "e957c44ae76f4bc4036541590a9b266f6a6f681c07cc167f2bdb7c03ffa567e0:5": {
+      "sats": 2000301,
+      "spk": "52200cda4b7191e3ba69a6ce6054282a505f149eade02728606b125e884790013cb8"
+    }
+  },
+  "tip": "68a087c77e37fbace6dcea05747260429fcbd174c37e1749e1effa87cab83c34",
+  "version": "/Satoshi:31.1.0/"
+}
